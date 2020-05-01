@@ -1,0 +1,35 @@
+Adding support for new providers is fairly easy. You can probably get it working in a day or less, but exacting the behavior and handling edge cases will take time and experience with your provider of choice. (There's no hurry to get it perfect right away.)
+
+Since the libdns maintainers do not have an account with every DNS provider in the world, we rely on you to build and maintain the providers you use.
+
+## Steps to implement a new provider:
+
+1. [File an issue](https://github.com/libdns/libdns/issues/new) to claim your provider.
+2. When you have it working, make a pull request to this repository so it can be reviewed. Once approved, the pull request will not be merged. Instead, we'll make a new repository in the [libdns organization](https://github.com/libdns) for your provider and give you push access.
+3. Push your code to the new repository.
+4. Maintain the code and respond to issues and pull requests.
+
+**We only maintain the providers we use. If you use a certain provider, please do your part in maintaining it, thank you!**
+
+## Requirements
+
+These are some things we look for in code reviews before accepting new implementations:
+
+- Adhere to the [godoc](https://pkg.go.dev/github.com/libdns/libdns?tab=doc) for each of the libdns interface methods.
+- Have proper code documentation: all exported fields, methods, and functions must have helpful godoc comments.
+- Use `json` struct tags for all fields of configuration and use `"snake_case,omitempty"` convention. Along with consistency, it will allow these packages to be used in a variety of projects. For example, [Caddy](https://caddyserver.com/docs/json/) requires JSON struct tags.
+- The package should have tests. Since testing often requires a live account, we don't run them in CI -- but we need 1) evidence that you have tested it, and 2) the ability for anyone else to sit down and plug in their own provider credentials and run the tests and see them pass.
+- If possible, stick to the Go standard library for testing.
+- Please try to minimize dependencies. The net/http package can get you pretty far with less bloat than most libraries. Use discretion so that any imported libraries are worth their weight.
+- Cgo is not allowed; it must be a pure Go implementation, including all dependencies.
+- Shelling out to external processes is not allowed _unless the essence of the provider is on the command line_ (this is a very niche case).
+- Configuration must be primarily through struct fields. No provisioning should be required. Environment variables are allowed, but should only be used as defaults.
+- Your code must be licensed with an open source license compatible with MIT, Apache, and BSD families of licenses. (This usually excludes GPL and variants - sorry.)
+- There must be a helpful README that describes the various config parameters, any env variables used, caveats, etc.
+
+We'll help you work through any issues we find as we go through the review process, not to worry! We _want_ more libraries, so we will help you get it in.
+
+## Tips
+
+- [go-acme/lego](https://github.com/go-acme/lego) has well over 70 DNS provider implementations that just set and delete TXT records. You might refer to them for ideas. But please don't copy their code.
+- [StackExchange/dnscontrol](https://github.com/StackExchange/dnscontrol) has a couple dozen DNS provider implementations that support a wider variety of functions. You can also refer to them for ideas. But please don't copy their code.
