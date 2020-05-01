@@ -5,7 +5,7 @@ Since the libdns maintainers do not have an account with every DNS provider in t
 ## Steps to implement a new provider:
 
 1. [File an issue](https://github.com/libdns/libdns/issues/new) to claim your provider.
-2. When you have it working, make a pull request to this repository so it can be reviewed. Once approved, the pull request will not be merged. Instead, we'll make a new repository in the [libdns organization](https://github.com/libdns) for your provider and give you push access.
+2. When you have it working, make a pull request to this repository so it can be reviewed. Once approved, the pull request will not be merged. Instead, we'll close the PR and make a new repository in the [libdns organization](https://github.com/libdns) for your provider and give you push access.
 3. Push your code to the new repository.
 4. Maintain the code and respond to issues and pull requests.
 
