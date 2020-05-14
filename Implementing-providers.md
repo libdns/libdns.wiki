@@ -18,6 +18,7 @@ These are some things we look for in code reviews before accepting new implement
 - Adhere to the [godoc](https://pkg.go.dev/github.com/libdns/libdns?tab=doc) for each of the libdns interface methods.
 - Have proper code documentation: all exported fields, methods, and functions must have helpful godoc comments.
 - Use `json` struct tags for all fields of configuration and use `"snake_case,omitempty"` convention. Along with consistency, it will allow these packages to be used in a variety of projects. For example, [Caddy](https://caddyserver.com/docs/json/) requires JSON struct tags.
+- Run `go mod tidy` before committing; the `go.mod` and `go.sum` files must be minimal and orderly (whitespace included).
 - The package should have tests. Since testing often requires a live account, we don't run them in CI -- but we need 1) evidence that you have tested it, and 2) the ability for anyone else to sit down and plug in their own provider credentials and run the tests and see them pass.
 - If possible, stick to the Go standard library for testing.
 - Please try to minimize dependencies. The net/http package can get you pretty far with less bloat than most libraries. Use discretion so that any imported libraries are worth their weight.
