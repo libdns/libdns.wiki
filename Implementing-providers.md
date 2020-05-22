@@ -24,7 +24,9 @@ These are some things we look for in code reviews before accepting new implement
 - Please try to minimize dependencies. The net/http package can get you pretty far with less bloat than most libraries. Use discretion so that any imported libraries are worth their weight.
 - Cgo is not allowed; it must be a pure Go implementation, including all dependencies.
 - Shelling out to external processes is not allowed _unless the essence of the provider is on the command line_ (this is a very niche case).
-- Configuration must be primarily through struct fields. No provisioning should be required. Environment variables are allowed, but should only be used as defaults.
+- Configuration must be primarily through struct fields. Environment variables are allowed, but should only be used as defaults.
+- Each exported method must be safe for concurrent use (i.e. thread-safe) in the sense that there must be no _data races_. Atomicity with regards to DNS records is up to each individual provider's API.
+- Explicit/exported provisioning steps should be avoided. They break a provider's drop-in-replacement-ability with other providers because the user has to know to first provision certain types before using them. Instead of requiring explicit provisioning, try to do it implicitly in each exported method that relies on it. If provisioning is expensive, it can be done just once by storing it in the struct (this requires synchronization for thread-safety) or by using [`sync.Once`](https://golang.org/pkg/sync/#Once) (which does the synchronization for you) the first time it is needed.
 - Your code must be licensed with an open source license compatible with MIT, Apache, and BSD families of licenses. (This usually excludes GPL and variants - sorry.)
 - There must be a helpful README that describes the various config parameters, any env variables used, caveats, etc.
 
