@@ -5,9 +5,10 @@ Since the libdns maintainers do not have an account with every DNS provider in t
 ## Steps to implement a new provider:
 
 1. [File an issue](https://github.com/libdns/libdns/issues/new) to claim your provider.
-2. When you have it working, make a pull request to this repository so it can be reviewed. Once approved, the pull request will not be merged. Instead, we'll close the PR and make a new repository in the [libdns organization](https://github.com/libdns) for your provider and give you push access.
-3. Push your code to the new repository.
-4. Maintain the code and respond to issues and pull requests.
+2. [Refer to this template repository](https://github.com/libdns/template) to help bootstrap your new package.
+3. After you have it working, make a pull request to this repository so it can be reviewed. Once approved, the pull request will not be merged. Instead, we'll close the PR and make a new repository in the [libdns organization](https://github.com/libdns) for your provider and give you push access.
+4. Push your code to the new repository.
+5. Maintain the code and respond to issues and pull requests.
 
 **We only maintain the providers we use. If you use a certain provider, please do your part in maintaining it, thank you!**
 
@@ -34,5 +35,6 @@ We'll help you work through any issues we find as we go through the review proce
 
 ## Tips
 
+- We have a [template repository](https://github.com/libdns/template) you can start with.
 - [go-acme/lego](https://github.com/go-acme/lego) has well over 70 DNS provider implementations that just set and delete TXT records. You might refer to them for ideas. But please don't copy their code.
 - [StackExchange/dnscontrol](https://github.com/StackExchange/dnscontrol) has a couple dozen DNS provider implementations that support a wider variety of functions. You can also refer to them for ideas. But please don't copy their code.
