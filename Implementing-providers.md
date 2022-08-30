@@ -6,7 +6,7 @@ Since the libdns maintainers do not have an account with every DNS provider in t
 
 1. [File an issue](https://github.com/libdns/libdns/issues/new) to claim your provider.
 2. [Refer to this template repository](https://github.com/libdns/template) to help bootstrap your new package.
-3. After you have it working, make a pull request to this repository so it can be reviewed. Once approved, the pull request will not be merged. Instead, we'll close the PR and make a new repository in the [libdns organization](https://github.com/libdns) for your provider and give you push access.
+3. After you have it working, [make a pull request to **this repository (libdns/libdns)**](https://github.com/libdns/libdns/compare) so it can be reviewed. Once approved, the pull request will not be merged. Instead, we'll close the PR and make a new repository in the [libdns organization](https://github.com/libdns) for your provider and give you push access.
 4. Push your code to the new repository.
 5. Maintain the code and respond to issues and pull requests.
 
