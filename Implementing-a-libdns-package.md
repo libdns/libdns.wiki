@@ -1,8 +1,8 @@
-Adding support for new providers is fairly easy. You can probably get it working in a day or less, but exacting the behavior and handling edge cases will take time and experience with your provider of choice. (There's no hurry to get it perfect right away.)
+Adding support for new DNS providers is fairly easy. You can probably expect to have it working in a day or less, but exacting the behavior and handling edge cases will take time and experience with your provider of choice. (There's no hurry to get it perfect right away.)
 
-Since the libdns maintainers do not have an account with every DNS provider in the world, we rely on you to build and maintain the providers you use.
+Since the libdns maintainers do not have an account with every DNS provider in the world, we rely on you to build and maintain the packages you use.
 
-## Steps to implement a new provider:
+## Steps to implement a new libdns package:
 
 1. [File an issue](https://github.com/libdns/libdns/issues/new) to claim your provider.
 2. [Refer to this template repository](https://github.com/libdns/template) to help bootstrap your new package.
@@ -10,7 +10,7 @@ Since the libdns maintainers do not have an account with every DNS provider in t
 4. Push your code to the new repository.
 5. Maintain the code and respond to issues and pull requests.
 
-**We only maintain the providers we use. If you use a certain provider, please do your part in maintaining it, thank you!**
+**We only maintain the providers we use. If you use a certain provider, please do your part in maintaining its package, thank you!**
 
 ## Requirements
 
@@ -26,8 +26,8 @@ These are some things we look for in code reviews before accepting new implement
 - Cgo is not allowed; it must be a pure Go implementation, including all dependencies.
 - Shelling out to external processes is not allowed _unless the essence of the provider is on the command line_ (this is a very niche case).
 - Configuration must be primarily through struct fields. Environment variables are allowed, but should only be used as defaults.
-- Each exported method must be safe for concurrent use (i.e. thread-safe) in the sense that there must be no _data races_. Atomicity with regards to DNS records is up to each individual provider's API.
-- Explicit/exported provisioning steps should be avoided. They break a provider's drop-in-replacement-ability with other providers because the user has to know to first provision certain types before using them. Instead of requiring explicit provisioning, try to do it implicitly in each exported method that relies on it. If provisioning is expensive, it can be done just once by storing it in the struct (this requires synchronization for thread-safety) or by using [`sync.Once`](https://golang.org/pkg/sync/#Once) (which does the synchronization for you) the first time it is needed.
+- Each exported method must be safe for concurrent use (i.e. thread-safe) in the sense that there must be _no data races_. Each provider API may have different atomicity guarantees. Two simultaneous method calls must result in either an error or the expected outcome of each call to be applied successfully.
+- Explicit/exported provisioning steps should be avoided. They break a package's drop-in-replacement-ability with other packages because the user has to know to first provision certain types before using them. Instead of requiring explicit provisioning, try to do it implicitly in each exported method that relies on it. If provisioning is expensive, it can be done just once by storing it in the struct (this requires synchronization for thread-safety) or by using [`sync.Once`](https://golang.org/pkg/sync/#Once) (which does the synchronization for you) the first time it is needed.
 - Your code must be licensed with an open source license compatible with MIT, Apache, and BSD families of licenses. (This usually excludes GPL and variants - sorry.)
 - There must be a helpful README that describes the various config parameters, any env variables used, caveats, etc.
 
