@@ -6,7 +6,7 @@ Since the libdns maintainers do not have an account with every DNS provider in t
 
 1. [File an issue](https://github.com/libdns/libdns/issues/new) to claim your provider.
 2. [Refer to this template repository](https://github.com/libdns/template) to help bootstrap your new package.
-3. After you have it working, [make a pull request to **this repository (libdns/libdns)**](https://github.com/libdns/libdns/compare) so it can be reviewed. Once approved, the pull request will not be merged. Instead, we'll close the PR and make a new repository in the [libdns organization](https://github.com/libdns) for your provider and give you push access.
+3. After you have it working, make a pull request to either the `libdns/libdns` or `libdns/template` repos so it can be reviewed in-line. Once approved, the pull request will not be merged. Instead, we'll close the PR and make a new repository in the [libdns organization](https://github.com/libdns) for your provider and give you push access. We'll also make one at [caddy-dns](https://github.com/caddy-dns) for the associated Caddy plugin.
 4. Push your code to the new repository.
 5. Maintain the code and respond to issues and pull requests.
 
@@ -16,12 +16,12 @@ Since the libdns maintainers do not have an account with every DNS provider in t
 
 These are some things we look for in code reviews before accepting new implementations:
 
-- Adhere to the [godoc](https://pkg.go.dev/github.com/libdns/libdns?tab=doc) for each of the libdns interface methods.
+- Adhere to the [libdns godoc](https://pkg.go.dev/github.com/libdns/libdns) for both package-wide semantics and individual methods/interfaces.
 - Have proper code documentation: all exported fields, methods, and functions must have helpful godoc comments.
-- Use `json` struct tags for all fields of configuration and use `"snake_case,omitempty"` convention. Along with consistency, it will allow these packages to be used in a variety of projects. For example, [Caddy](https://caddyserver.com/docs/json/) requires JSON struct tags.
+- Use `json` struct tags for all fields of configuration and use `"snake_case,omitempty"` convention. Along with consistency, it will allow these packages to be used in a variety of projects. For example, [Caddy](https://caddyserver.com/docs/json/) requires JSON struct tags. All exported fields should either be JSON-serializable or omitted from JSON serialization (`json:"-"`).
 - Run `go mod tidy` before committing; the `go.mod` and `go.sum` files must be minimal and orderly (whitespace included).
-- The package should have tests. Since testing often requires a live account, we don't run them in CI -- but we need 1) evidence that you have tested it, and 2) the ability for anyone else to sit down and plug in their own provider credentials and run the tests and see them pass.
-- If possible, stick to the Go standard library for testing.
+- The package should have tests or at least be tested. Since testing often requires a live account, we don't run them in CI -- but we need 1) evidence that you have tested it, and, ideally 2) the ability for anyone else to sit down and plug in their own provider credentials and run the tests and see them pass.
+- Stick to the Go standard library for testing whenever possible/feasible. (Try to avoid third-party testing packages.)
 - Please try to minimize dependencies. The net/http package can get you pretty far with less bloat than most libraries. Use discretion so that any imported libraries are worth their weight.
 - Cgo is not allowed; it must be a pure Go implementation, including all dependencies.
 - Shelling out to external processes is not allowed _unless the essence of the provider is on the command line_ (this is a very niche case).
